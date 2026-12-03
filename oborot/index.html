@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оборот</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="instrument.js"></script>
+</head>
+<body>
+<main><div class="unit"><div class="halo"></div>
+<svg xmlns="http://www.w3.org/2000/svg" class="instrument" viewBox="0 0 1740 965" aria-hidden="true">
+  <defs>
+    <linearGradient id="bezel" x2="0" y2="1">
+      <stop stop-color="#a7ae89" />
+      <stop offset=".12" stop-color="#dbe8b6" />
+      <stop offset=".20" stop-color="#a6b28b" />
+      <stop offset=".48" stop-color="#e4e6cc" />
+      <stop offset="1" stop-color="#fffde1" />
+    </linearGradient>
+    <radialGradient id="lcd" cx=".49" cy=".62" r=".72">
+      <stop stop-color="#f7f6e5" />
+      <stop offset=".76" stop-color="#f3f2df" />
+      <stop offset=".94" stop-color="#dfdfc3" />
+      <stop offset="1" stop-color="#b6bf98" />
+    </radialGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#9a9f82" />
+      <stop offset=".13" stop-color="#71795f" />
+      <stop offset=".57" stop-color="#b9bca1" />
+      <stop offset="1" stop-color="#e6e8cd" />
+    </linearGradient>
+    <radialGradient id="glass" cx=".50" cy=".75" r=".76">
+      <stop stop-color="#4b493c" />
+      <stop offset=".79" stop-color="#444236" />
+      <stop offset=".94" stop-color="#38392e" />
+      <stop offset="1" stop-color="#24271e" />
+    </radialGradient>
+    <pattern id="texture" width="112" height="112" patternUnits="userSpaceOnUse">
+      <image width="112" height="112" href="grain.png" />
+    </pattern>
+    <path id="dome" d="M30 966a840 840 0 0 1 1680 0Z" />
+    <clipPath id="window">
+      <ellipse cx="870" cy="584" rx="107" ry="96" />
+    </clipPath>
+    <radialGradient id="skin" cx=".40" cy=".02" r=".98">
+      <stop stop-color="#fffde8" />
+      <stop offset=".29" stop-color="#eeefd5" />
+      <stop offset=".67" stop-color="#d8d9bd" />
+      <stop offset="1" stop-color="#b3b69e" />
+    </radialGradient>
+    <linearGradient id="rim" x1=".26" y1="0" x2=".72" y2="1">
+      <stop stop-color="#fcfbe3" />
+      <stop offset=".37" stop-color="#dcdfbf" />
+      <stop offset=".76" stop-color="#a8ad90" />
+      <stop offset="1" stop-color="#878e76" />
+    </linearGradient>
+    <linearGradient id="seat" x2=".13" y2="1">
+      <stop stop-color="#929d7c" />
+      <stop offset=".10" stop-color="#b1bf99" />
+      <stop offset=".42" stop-color="#e1e4c9" />
+      <stop offset=".75" stop-color="#edf0d5" />
+      <stop offset="1" stop-color="#fffde8" />
+    </linearGradient>
+    <linearGradient id="reflex" x1=".16" y1=".04" x2=".83" y2=".95">
+      <stop stop-color="#e6edce" stop-opacity=".14" />
+      <stop offset=".44" stop-color="#dfe4c8" stop-opacity=".025" />
+      <stop offset=".78" stop-color="#12170f" stop-opacity=".03" />
+      <stop offset="1" stop-color="#cfd4b6" stop-opacity=".09" />
+    </linearGradient>
+    <radialGradient id="cup" cx=".55" cy=".82" r=".84">
+      <stop stop-color="#f0efd6" />
+      <stop offset=".31" stop-color="#e5e5c9" />
+      <stop offset=".57" stop-color="#c9cbb0" />
+      <stop offset=".82" stop-color="#a5aa90" />
+      <stop offset="1" stop-color="#c7cab1" />
+    </radialGradient>
+    <radialGradient id="cupEdge" cx=".5" cy=".51" r=".5">
+      <stop offset=".76" stop-color="#acaf95" stop-opacity=".52" />
+      <stop offset=".88" stop-color="#edefd2" stop-opacity=".25" />
+      <stop offset="1" stop-color="#e0e1c4" stop-opacity="0" />
+    </radialGradient>
+    <g id="keycup">
+      <ellipse rx="32" ry="30" fill="url(#cupEdge)" />
+      <ellipse rx="25.8" ry="24.8" fill="url(#cup)" />
+      <ellipse rx="25.8" ry="24.8" fill="url(#texture)" opacity=".55" />
+    </g>
+  </defs>
+  <use href="#dome" fill="url(#rim)" />
+  <use href="#dome" transform="translate(870 966) scale(.997 .997) translate(-870 -966)" fill="url(#skin)" />
+  <use href="#dome" fill="url(#texture)" opacity=".83" />
+  <rect x="678" y="204" width="384" height="208" rx="104" fill="url(#seat)" />
+  <rect x="682" y="210" width="376" height="199" rx="99" fill="url(#bezel)" />
+  <rect x="685" y="218" width="370" height="188" rx="94" fill="url(#lcd)" />
+  <g fill="#615f4e">
+    <circle cx="738" cy="322" r="9.5" />
+    <circle cx="1002" cy="322" r="9.5" />
+    <g id="upper" />
+  </g>
+  <ellipse cx="870" cy="581" rx="110" ry="103" fill="url(#lip)" />
+  <ellipse cx="870" cy="584" rx="107" ry="96" fill="url(#glass)" />
+  <g clip-path="url(#window)" fill="#bdbf9e" id="wheelMarks" />
+  <ellipse cx="870" cy="584" rx="107" ry="96" fill="url(#reflex)" />
+  <g transform="translate(834 789)">
+    <g class="cap left">
+      <use href="#keycup" />
+      <path d="M-5 -4v8l6-4z M4 -4v8 M7 -4v8" fill="none" stroke="#82866e" stroke-width="1.25" opacity=".8" />
+    </g>
+  </g>
+  <g transform="translate(906 789)">
+    <g class="cap right">
+      <use href="#keycup" />
+      <path d="M-7 0h2 M-2 -3q3 3 0 6 M2 -5q5 5 0 10 M6 -7q7 7 0 14" stroke="#82866e" fill="none" stroke-width="1.25" opacity=".8" />
+    </g>
+  </g>
+  <g id="echoLamp" fill="none" stroke="#71896d" pointer-events="none" opacity="0">
+    <ellipse cx="906" cy="789" rx="29" ry="28" stroke-width="2" />
+    <ellipse id="echoWave" cx="906" cy="789" rx="30" ry="29" />
+  </g>
+</svg>
+<button id="play" aria-label="Запустить рейс" title="Старт / пауза" aria-pressed="false"></button>
+<button id="vary" aria-label="Эхо" aria-pressed="false" title="Включить эхо"></button>
+<span class="sr" id="status" role="status"></span></div></main>
+</body>
+</html>

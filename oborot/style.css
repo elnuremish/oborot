@@ -1,0 +1,119 @@
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:#090909;
+  font:14px system-ui;
+  color:#ddd
+}
+main {
+  height:100svh;
+  overflow:hidden;
+  position:relative
+}
+.unit {
+  width:min(100vw,180.31svh);
+  aspect-ratio:1740/965;
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  isolation:isolate
+}
+svg.instrument {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none
+}
+.halo {
+  position:absolute;
+  left:1.75%;
+  width:96.5%;
+  aspect-ratio:1;
+  top:12.98%;
+  border-radius:50%;
+  background:conic-gradient(from 25deg,#b8decf,#edaa64,#c8c0a3,#7caeae,#eee8a4,#b8decf);
+  animation:shine 18s linear infinite;
+  box-shadow:0 0 16px #ebe3b835;
+  z-index:-1
+}
+.halo:before {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:inherit;
+  background:inherit;
+  filter:blur(16px);
+  opacity:.45
+}
+@keyframes shine {
+  to {
+    transform:rotate(360deg)
+  }
+}
+button {
+  position:absolute;
+  top:78.1%;
+  width:4.04%;
+  height:7.3%;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  touch-action:manipulation
+}
+button:focus-visible {
+  outline:2px solid #939c75
+}
+#play {
+  left:47.93%
+}
+#vary {
+  left:52.07%
+}
+.sr {
+  position:absolute;
+  clip-path:inset(100%);
+  width:1px;
+  height:1px;
+  overflow:hidden
+}
+@media(max-aspect-ratio:1/1) {
+  .unit {
+    width:min(165vw,180.31svh);
+    bottom:50%;
+    transform:translate(-50%,50%)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .halo {
+    animation:none
+  }
+}
+.instrument {
+  display:block
+}
+.cap {
+  transition:transform 130ms ease,filter 160ms ease
+}
+.unit:has(#play:active) .left,.unit:has(#vary:active) .right {
+  transform:translateY(1.7px) scale(.96);
+  filter:brightness(.93)
+}
+button:active {
+  background:transparent
+}
+@media(hover:hover) {
+  .unit:has(#play:hover) .left,.unit:has(#vary:hover) .right {
+    filter:brightness(1.035)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cap {
+    transition:none
+  }
+}
