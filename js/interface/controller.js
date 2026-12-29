@@ -1,11 +1,13 @@
 import { byId as $, TAU } from '../audio/math.js';
 import { eighth, phaseSteps, scoreSteps, phases, bars, performStep } from '../audio/score.js';
 import { Instrument } from '../audio/synth.js';
+import { unlockAudio, getAudioContext, resumeExistingAudio, waitForAudio } from '../audio/session.js';
 import { createDial } from './dial.js';
 
 // Live transport and pointer/keyboard control. Audio never starts before
 // a user action; the autoplay clock and the visual clock remain independent.
 let engine=null, playing=false, starting=false, echoOn=false;
+let observedContext=null, interruptedPlayback=false, pendingTouchNote=-1;
 let phase=0, step=0, epoch=0, transportStartStep=0, resumeStep=0, frameId=0, scheduler=0;
 let lastLow=-9, lastAir=-9, activePointer=null, touchedSector=-1;
 let lastAttack=-99, lastNote=0, manualTime=-100;
@@ -15,17 +17,53 @@ const status = s => $('status').textContent=s;
 let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{reducedMotion=e.matches;wake();});
 
+// Called synchronously by the first real tap on «хорошо», and again on
+// later touchend/click gestures when Safari has interrupted the context.
+export function primeInstrumentAudio() {
+    const ctx=unlockAudio();
+    if(playing&&ctx.state!=='running')interruptedPlayback=true;
+    if(observedContext!==ctx){
+        observedContext=ctx;
+        ctx.addEventListener('statechange',()=>{
+            if(ctx!==getAudioContext())return;
+            if(ctx.state==='running'){
+                if(playing){schedule();wake();}
+            }else if(playing){
+                interruptedPlayback=true;
+                if(!document.hidden)status('Звук приостановлен. Коснитесь инструмента для продолжения.');
+            }
+        });
+    }
+    return ctx;
+}
+
 async function ready() {
-    if(!engine) {
-        const C=window.AudioContext||window.webkitAudioContext;
-        if(!C) {status('Этот браузер не поддерживает Web Audio');throw new Error('Audio unavailable');}
-        engine=new Instrument(new C());
+    const ctx=primeInstrumentAudio();
+    if(ctx.state!=='running')await waitForAudio(ctx);
+    if(!engine||engine.ctx!==ctx){
+        engine=new Instrument(ctx);
         engine.syncEcho(echoOn);
         engine.setAuto(false);
+        if(playing){
+            step=phase*phaseSteps;
+            transportStartStep=step;
+            epoch=ctx.currentTime+.06-step*eighth;
+            engine.setAuto(true);
+        }
     }
-    if(engine.ctx.state!=='running') await engine.ctx.resume();
     return engine;
 }
+
+function gestureUnlock(event){
+    const target=event.target;
+    if(!(target instanceof Element)||!target.closest('#okay,#play,#echo,#wheel,#phaseControl'))return;
+    if(event.type==='pointerup'&&event.pointerType!=='touch')return;
+    try{primeInstrumentAudio();}catch{ /* actual control reports unsupported audio */ }
+}
+// touchend is important on iOS; click covers mouse, keyboard and VoiceOver.
+document.addEventListener('touchend',gestureUnlock,{capture:true,passive:true});
+document.addEventListener('pointerup',gestureUnlock,{capture:true,passive:true});
+document.addEventListener('click',gestureUnlock,true);
 
 function setPhase(value, announce = true) {
     phase=((value%4)+4)%4;
@@ -68,12 +106,21 @@ function updateMode() {
 async function toggle() {
     if(starting) return;
     starting=true;
+    const recovering=playing&&(interruptedPlayback||getAudioContext()?.state!=='running');
     try{
         const e=await ready();
+        if(recovering&&playing){
+            interruptedPlayback=false;
+            e.setAuto(true);
+            schedule();wake();
+            status('Автоматическое исполнение продолжено.');
+            return;
+        }
         if(playing){
             const position=Math.max(transportStartStep,(e.ctx.currentTime-epoch)/eighth);
             resumeStep=Math.floor(position)%scoreSteps;
             playing=false;
+            interruptedPlayback=false;
             clearInterval(scheduler);
             e.setAuto(false);
             scheduledVisuals.length=0;
@@ -83,13 +130,14 @@ async function toggle() {
             transportStartStep=step;
             epoch=e.ctx.currentTime+.06-step*eighth;
             playing=true;
+            interruptedPlayback=false;
             e.setAuto(true);
             schedule();
             scheduler=setInterval(schedule,35);
             status('Автоматическое исполнение. Круг позволяет добавить собственную мелодию.');
         }
         updateMode(); wake();
-    }catch(error){status('Не удалось запустить звук. Попробуйте ещё раз.');console.warn(error);}
+    }catch(error){status('Звук не разблокирован. Нажмите авто ещё раз.');console.warn(error);}
     finally{starting=false;}
 }
 
@@ -186,17 +234,41 @@ wheel.addEventListener('pointerdown',e=>{
     wheel.setPointerCapture?.(e.pointerId);
     touchedSector=pointerSector(e);
     if(touchedSector===-1) touchedSector=0;
-    playSector(touchedSector);
+    // A touch pointerdown is not a trusted audio activation on every iOS
+    // version. If interrupted, retain this note until pointerup/touchend.
+    if(e.pointerType==='touch'&&getAudioContext()?.state!=='running'){
+        pendingTouchNote=touchedSector;
+    }else{
+        pendingTouchNote=-1;
+        playSector(touchedSector);
+    }
 });
 wheel.addEventListener('pointermove',e=>{
     if(activePointer!==e.pointerId) return;
     const n=pointerSector(e);
-    if(n>=0 && n!==touchedSector){touchedSector=n;playSector(n);}
+    if(n>=0 && n!==touchedSector){
+        touchedSector=n;
+        if(e.pointerType==='touch'&&getAudioContext()?.state!=='running'){
+            pendingTouchNote=n;
+        }else{
+            pendingTouchNote=-1;playSector(n);
+        }
+    }
 });
-function endPointer(e){if(e.pointerId===activePointer){activePointer=null;touchedSector=-1;}}
+function endPointer(e){
+    if(e.pointerId!==activePointer)return;
+    const pending=pendingTouchNote;
+    pendingTouchNote=-1;activePointer=null;touchedSector=-1;
+    if(e.type==='pointerup'&&pending>=0)playSector(pending);
+}
 wheel.addEventListener('pointerup',endPointer);
 wheel.addEventListener('pointercancel',endPointer);
 wheel.addEventListener('lostpointercapture',endPointer);
+wheel.addEventListener('touchend',()=>{
+    if(pendingTouchNote>=0){
+        const note=pendingTouchNote;pendingTouchNote=-1;playSector(note);
+    }
+},{passive:true});
 wheel.addEventListener('click',e=>{if(e.detail===0)playSector((lastNote+1)%8);});
 $('play').addEventListener('click',toggle);
 $('echo').addEventListener('click',setEcho);
@@ -236,7 +308,13 @@ function wake(){if(!frameId)frameId=requestAnimationFrame(draw);}
 setPhase(0,false);updateMode();wake();
 
 document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden){if(playing)schedule();wake();}
+    if(!document.hidden){
+        if(playing){
+            if(getAudioContext()?.state!=='running')resumeExistingAudio();
+            schedule();
+        }
+        wake();
+    }
 });
 
 
@@ -246,7 +324,7 @@ export function getInstrumentState() {
   const sources = engine?.sources;
   return {
     playing, phase, step, epoch, transportStartStep, echoOn,
-    audioState: engine?.ctx.state ?? 'idle',
+    audioState: getAudioContext()?.state ?? 'idle',
     autoSources: sources?.auto.size ?? 0,
     manualSources: sources?.hand.size ?? 0,
     voices: engine ? Object.keys(engine.routes.auto.voices) : [],

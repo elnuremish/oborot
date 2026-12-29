@@ -1,4 +1,5 @@
 import { startFace } from '../visual/face.js';
+import { primeInstrumentAudio } from './controller.js?v=mobile-audio-1';
 
 export function initializeIntro() {
  const stage=document.getElementById('stage');
@@ -18,6 +19,8 @@ export function initializeIntro() {
  window.addEventListener('resize',()=>requestAnimationFrame(fitIntroCopy),{passive:true});
 
   document.getElementById('okay').addEventListener('click',()=>{
+   // Keep the first audio unlock in this explicit user gesture, before rendering.
+   try{primeInstrumentAudio();}catch{};
    document.getElementById('intro').classList.add('is-dismissed');
    document.getElementById('intro').setAttribute('aria-hidden','true');
    document.getElementById('okay').disabled=true;
