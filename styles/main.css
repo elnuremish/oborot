@@ -1,0 +1,397 @@
+/* Typography */
+@font-face {
+  font-family: "Oborot Intro";
+  src: url(../assets/fonts/manrope-ui.woff) format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Design tokens and page */
+:root {
+  --blue: #2538da;
+  --lime: #e2fd70;
+  --grey: #9d9d9d;
+  color-scheme: light;
+  font-family: Arial,Helvetica,sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--grey);
+}
+
+main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--grey);
+  transition: background-color .32s ease;
+  isolation: isolate;
+}
+
+main.is-ready {
+  background: var(--blue);
+}
+
+/* Liquid visual surfaces */
+#faceCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: none;
+  z-index: 0;
+}
+
+#faceFallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+}
+
+.is-fallback-ready #faceFallback {
+  opacity: 1;
+}
+
+.is-face-ready #faceCanvas {
+  opacity: 1;
+  transition: none;
+}
+
+/* Instrument layout */
+#unit {
+  position: absolute;
+  width: min(49.15vw,80svh);
+  aspect-ratio: 2/1;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  --energy: 0;
+}
+
+.instrument {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Onboarding panel */
+#intro {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(100% - 1vw);
+  transform: translateX(-50%);
+  width: 36.85%;
+  padding: 1.04%;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  border-radius: 7%/9%;
+  background: linear-gradient(145deg,#394ce0 0%,#2d40da 32%,#2538da 58%,#2132c7 100%);
+  box-shadow: inset 1px 1.4px 1px rgba(173,190,255,.55),inset -1.6px -2px 2px rgba(12,24,115,.32),0 3px 7px rgba(19,24,66,.19);
+  color: var(--lime);
+  font-family: "Oborot Intro",Arial,Helvetica,sans-serif;
+  font-size: clamp(8px,min(1.385vw,2.255svh),30px);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: -.032em;
+  line-height: 1.04;
+  transition: opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+}
+
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("../assets/textures/ceramic-grain.png");
+  background-size: 140px 140px;
+  opacity: .23;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#intro p {
+  margin: 3.3% 0 5.5%;
+  padding: 0 1%;
+  line-height: 1.04;
+  white-space: nowrap;
+  position: relative;
+  text-shadow: .55px .95px 0 rgba(12,24,115,.53),-.25px -.3px 0 rgba(244,255,194,.30);
+}
+
+#intro .help-line {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+#intro .help-icon {
+  width: .94em;
+  height: .94em;
+  display: inline-block;
+  vertical-align: -.115em;
+}
+
+#okay {
+  border: 0;
+  border-radius: 4.2%/15.5%;
+  color: var(--blue);
+  background: var(--lime);
+  height: auto;
+  padding: 0;
+  aspect-ratio: 3.72/1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1;
+  position: relative;
+}
+
+#intro.is-dismissed {
+  opacity: 0;
+  transform: translate(-50%,9px) scale(.98);
+  pointer-events: none;
+}
+
+/* Accessible physical controls */
+button {
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+#unit>.control:focus-visible {
+  outline-color: var(--blue);
+}
+
+#unit>.control {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: transparent;
+}
+
+#play,#echo {
+  width: max(8.8%,44px);
+  height: max(17.6%,44px);
+  top: 57%;
+}
+
+#play {
+  left: 31.0%;
+}
+
+#echo {
+  left: 41.8%;
+}
+
+#wheel {
+  left: 61.5%;
+  top: 58%;
+  width: 24%;
+  height: 48%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#phaseControl {
+  left: 61.5%;
+  top: 58%;
+  width: 8.5%;
+  height: 8.5%;
+  border-radius: 18px!important;
+}
+
+#phaseControl:focus-visible {
+  outline-offset: 0;
+}
+
+main:not(.is-ready) #unit>.control {
+  pointer-events: none;
+}
+
+#leftCap,#echoCap {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .13s ease;
+}
+
+#unit:has(#play:active) #leftCap,#unit:has(#echo:active) #echoCap {
+  transform: scale(.91);
+}
+
+/* Display and molded details */
+#phaseSegments rect {
+  fill: var(--lime);
+  opacity: .28;
+  transition: opacity .3s ease;
+}
+
+#phaseSegments rect.is-done {
+  opacity: .55;
+}
+
+#phaseSegments rect.is-current {
+  opacity: 1;
+}
+
+#phaseName,#phaseCount,#phaseMode {
+  text-anchor: middle;
+  fill: var(--lime);
+  font-family: Arial,Helvetica,sans-serif;
+}
+
+#phaseName {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.55px;
+}
+
+#phaseCount {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.7px;
+}
+
+#phaseMode {
+  display: none;
+}
+
+#phaseCount {
+  fill: url(#limeGlyph);
+  stroke: url(#limeGlyphEdge);
+  stroke-width: .4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  text-shadow: .65px 1.05px 0 rgba(12,25,114,.62);
+}
+
+#notePoints g>circle:last-child {
+  stroke: url(#limeGlyphEdge);
+  stroke-width: .72px;
+  paint-order: stroke fill;
+}
+
+#okay {
+  background: linear-gradient(145deg,#edff9b 0%,#e6ff79 34%,#e2fd70 62%,#d0ec59 100%);
+  box-shadow: 0 2px 3px rgba(10,18,77,.36),inset 1px 1px .7px rgba(255,255,255,.66),inset -1px -1.8px 2px rgba(106,127,33,.23);
+  text-shadow: -.4px -.45px 0 rgba(255,255,255,.34),.45px .65px 0 rgba(25,41,131,.26);
+}
+
+#okay:active {
+  box-shadow: inset 0 2px 3px rgba(63,80,7,.20);
+  transform: translateY(.6px);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Portrait layout */
+@media (max-aspect-ratio:1/1) {
+  #unit {
+    width: min(96vw,80svh);
+  }
+
+  #intro {
+    width: 63%;
+    font-size: clamp(9px,min(4.704vw,3.92svh),24px);
+    bottom: calc(100% - 2vw);
+    padding: 2%;
+  }
+
+  #play,#echo {
+    width: max(11.8%,44px);
+    height: max(23.6%,44px);
+  }
+
+  #play {
+    left: 25%;
+  }
+
+  #echo {
+    left: 40%;
+  }
+
+  #wheel {
+    left: 65.5%;
+    top: 49.6%;
+    width: 31%;
+    height: 62%;
+  }
+
+  #phaseControl {
+    left: 65.5%;
+    top: 49.6%;
+    width: 14%;
+    height: 12%;
+  }
+
+  #controls {
+    transform: translate(-11px,0);
+  }
+
+  #leftCap {
+    transform: translate(-49px,0) scale(1.16);
+  }
+
+  #echoCap {
+    transform: translate(-8px,0) scale(1.16);
+  }
+
+  #displayGroup {
+    transform: translate(50px,-42px) scale(1.18);
+    transform-origin: 615px 290px;
+  }
+
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion:reduce) {
+  main,#faceCanvas,#intro,#leftCap,#echoCap {
+    transition: none;
+  }
+
+}

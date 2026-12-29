@@ -2,124 +2,223 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Оборот</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="instrument.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2538da">
+  <meta name="description" content="Оборот — интерактивная веб-шкатулка с четырьмя синтезируемыми голосами.">
+  <title>Оборот — веб-шкатулка</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles/main.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-<main><div class="unit"><div class="halo"></div>
-<svg xmlns="http://www.w3.org/2000/svg" class="instrument" viewBox="0 0 1740 965" aria-hidden="true">
-  <defs>
-    <linearGradient id="bezel" x2="0" y2="1">
-      <stop stop-color="#a7ae89" />
-      <stop offset=".12" stop-color="#dbe8b6" />
-      <stop offset=".20" stop-color="#a6b28b" />
-      <stop offset=".48" stop-color="#e4e6cc" />
-      <stop offset="1" stop-color="#fffde1" />
-    </linearGradient>
-    <radialGradient id="lcd" cx=".49" cy=".62" r=".72">
-      <stop stop-color="#f7f6e5" />
-      <stop offset=".76" stop-color="#f3f2df" />
-      <stop offset=".94" stop-color="#dfdfc3" />
-      <stop offset="1" stop-color="#b6bf98" />
-    </radialGradient>
-    <linearGradient id="lip" x2="0" y2="1">
-      <stop stop-color="#9a9f82" />
-      <stop offset=".13" stop-color="#71795f" />
-      <stop offset=".57" stop-color="#b9bca1" />
-      <stop offset="1" stop-color="#e6e8cd" />
-    </linearGradient>
-    <radialGradient id="glass" cx=".50" cy=".75" r=".76">
-      <stop stop-color="#4b493c" />
-      <stop offset=".79" stop-color="#444236" />
-      <stop offset=".94" stop-color="#38392e" />
-      <stop offset="1" stop-color="#24271e" />
-    </radialGradient>
-    <pattern id="texture" width="112" height="112" patternUnits="userSpaceOnUse">
-      <image width="112" height="112" href="grain.png" />
-    </pattern>
-    <path id="dome" d="M30 966a840 840 0 0 1 1680 0Z" />
-    <clipPath id="window">
-      <ellipse cx="870" cy="584" rx="107" ry="96" />
-    </clipPath>
-    <radialGradient id="skin" cx=".40" cy=".02" r=".98">
-      <stop stop-color="#fffde8" />
-      <stop offset=".29" stop-color="#eeefd5" />
-      <stop offset=".67" stop-color="#d8d9bd" />
-      <stop offset="1" stop-color="#b3b69e" />
-    </radialGradient>
-    <linearGradient id="rim" x1=".26" y1="0" x2=".72" y2="1">
-      <stop stop-color="#fcfbe3" />
-      <stop offset=".37" stop-color="#dcdfbf" />
-      <stop offset=".76" stop-color="#a8ad90" />
-      <stop offset="1" stop-color="#878e76" />
-    </linearGradient>
-    <linearGradient id="seat" x2=".13" y2="1">
-      <stop stop-color="#929d7c" />
-      <stop offset=".10" stop-color="#b1bf99" />
-      <stop offset=".42" stop-color="#e1e4c9" />
-      <stop offset=".75" stop-color="#edf0d5" />
-      <stop offset="1" stop-color="#fffde8" />
-    </linearGradient>
-    <linearGradient id="reflex" x1=".16" y1=".04" x2=".83" y2=".95">
-      <stop stop-color="#e6edce" stop-opacity=".14" />
-      <stop offset=".44" stop-color="#dfe4c8" stop-opacity=".025" />
-      <stop offset=".78" stop-color="#12170f" stop-opacity=".03" />
-      <stop offset="1" stop-color="#cfd4b6" stop-opacity=".09" />
-    </linearGradient>
-    <radialGradient id="cup" cx=".55" cy=".82" r=".84">
-      <stop stop-color="#f0efd6" />
-      <stop offset=".31" stop-color="#e5e5c9" />
-      <stop offset=".57" stop-color="#c9cbb0" />
-      <stop offset=".82" stop-color="#a5aa90" />
-      <stop offset="1" stop-color="#c7cab1" />
-    </radialGradient>
-    <radialGradient id="cupEdge" cx=".5" cy=".51" r=".5">
-      <stop offset=".76" stop-color="#acaf95" stop-opacity=".52" />
-      <stop offset=".88" stop-color="#edefd2" stop-opacity=".25" />
-      <stop offset="1" stop-color="#e0e1c4" stop-opacity="0" />
-    </radialGradient>
-    <g id="keycup">
-      <ellipse rx="32" ry="30" fill="url(#cupEdge)" />
-      <ellipse rx="25.8" ry="24.8" fill="url(#cup)" />
-      <ellipse rx="25.8" ry="24.8" fill="url(#texture)" opacity=".55" />
-    </g>
-  </defs>
-  <use href="#dome" fill="url(#rim)" />
-  <use href="#dome" transform="translate(870 966) scale(.997 .997) translate(-870 -966)" fill="url(#skin)" />
-  <use href="#dome" fill="url(#texture)" opacity=".83" />
-  <rect x="678" y="204" width="384" height="208" rx="104" fill="url(#seat)" />
-  <rect x="682" y="210" width="376" height="199" rx="99" fill="url(#bezel)" />
-  <rect x="685" y="218" width="370" height="188" rx="94" fill="url(#lcd)" />
-  <g fill="#615f4e">
-    <circle cx="738" cy="322" r="9.5" />
-    <circle cx="1002" cy="322" r="9.5" />
-    <g id="upper" />
+  <main id="stage" aria-label="Оборот — веб-шкатулка">
+    <h1 class="sr">Оборот — веб-шкатулка</h1>
+    <canvas id="faceFallback" aria-hidden="true"></canvas>
+    <canvas id="faceCanvas" aria-hidden="true"></canvas>
+<div id="unit" role="group" aria-label="Музыкальная шкатулка">
+<svg class="instrument" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <clipPath id="shellClip"><path d="M0 500a500 500 0 0 1 1000 0z"/></clipPath>
+  <linearGradient id="ceramicFace" x1="0%" y1="0%" x2="83%" y2="100%">
+   <stop offset="0" stop-color="#f8f8f6"/>
+   <stop offset=".38" stop-color="#f4f4f1"/>
+   <stop offset=".78" stop-color="#eaeae7"/>
+   <stop offset="1" stop-color="#e3e3df"/>
+  </linearGradient>
+  <radialGradient id="ceramicLight" cx="22%" cy="17%" r="94%">
+   <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+   <stop offset=".58" stop-color="#ffffff" stop-opacity=".08"/>
+   <stop offset="1" stop-color="#74766f" stop-opacity=".11"/>
+  </radialGradient>
+  <linearGradient id="ceramicRim" x1="0%" y1="0%" x2="90%" y2="100%">
+   <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+   <stop offset=".50" stop-color="#ffffff" stop-opacity=".56"/>
+   <stop offset="1" stop-color="#adafa9" stop-opacity=".38"/>
+  </linearGradient>
+  <pattern id="ceramicGrain" width="172" height="172" patternUnits="userSpaceOnUse" viewBox="0 0 256 256">
+   <image href="./assets/textures/ceramic-grain.png" width="256" height="256"/>
+  </pattern>
+  <radialGradient id="reliefShadow" cx="50%" cy="50%" r="50%">
+   <stop offset="0" stop-color="#565950" stop-opacity=".34"/>
+   <stop offset=".68" stop-color="#565950" stop-opacity=".23"/>
+   <stop offset=".82" stop-color="#77796f" stop-opacity=".14"/>
+   <stop offset=".93" stop-color="#77796f" stop-opacity=".045"/>
+   <stop offset="1" stop-color="#77796f" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="reliefLight" cx="50%" cy="50%" r="50%">
+   <stop offset=".63" stop-color="#fff" stop-opacity=".91"/>
+   <stop offset=".83" stop-color="#fff" stop-opacity=".45"/>
+   <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="reliefBevel" x1="12%" y1="5%" x2="85%" y2="94%">
+   <stop offset="0" stop-color="#ffffff"/>
+   <stop offset=".3" stop-color="#fafaf8"/>
+   <stop offset=".63" stop-color="#efefed"/>
+   <stop offset=".9" stop-color="#dededb"/>
+   <stop offset="1" stop-color="#d4d4d0"/>
+  </linearGradient>
+  <linearGradient id="reliefTop" x1="10%" y1="8%" x2="91%" y2="95%">
+   <stop offset="0" stop-color="#f7f7f5"/>
+   <stop offset=".47" stop-color="#f5f5f2"/>
+   <stop offset="1" stop-color="#edede9"/>
+  </linearGradient>
+  <linearGradient id="innerSeat" x1="16%" y1="0%" x2="87%" y2="95%">
+   <stop offset="0" stop-color="#aaaead" stop-opacity=".54"/>
+   <stop offset=".46" stop-color="#b9bbba" stop-opacity=".25"/>
+   <stop offset="1" stop-color="#ffffff" stop-opacity=".92"/>
+  </linearGradient>
+  <g id="smallRelief">
+   <circle cx="-3" cy="-4" r="62" fill="url(#reliefLight)"/>
+   <circle cx="3" cy="5" r="63" fill="url(#reliefShadow)"/>
+   <circle r="52.9" fill="url(#reliefBevel)"/>
+   <circle r="49.7" fill="url(#reliefTop)"/>
+   <circle r="52.1" fill="url(#ceramicGrain)" opacity=".37"/>
+   <circle r="44.9" fill="none" stroke="url(#innerSeat)" stroke-width="2.2"/>
   </g>
-  <ellipse cx="870" cy="581" rx="110" ry="103" fill="url(#lip)" />
-  <ellipse cx="870" cy="584" rx="107" ry="96" fill="url(#glass)" />
-  <g clip-path="url(#window)" fill="#bdbf9e" id="wheelMarks" />
-  <ellipse cx="870" cy="584" rx="107" ry="96" fill="url(#reflex)" />
-  <g transform="translate(834 789)">
-    <g class="cap left">
-      <use href="#keycup" />
-      <path d="M-5 -4v8l6-4z M4 -4v8 M7 -4v8" fill="none" stroke="#82866e" stroke-width="1.25" opacity=".8" />
-    </g>
+  <g id="displayRelief">
+   <circle cx="-6" cy="-7" r="143" fill="url(#reliefLight)"/>
+   <circle cx="6" cy="8" r="145" fill="url(#reliefShadow)"/>
+   <circle r="130.5" fill="url(#reliefBevel)"/>
+   <circle r="127" fill="url(#reliefTop)"/>
+   <circle r="129.6" fill="url(#ceramicGrain)" opacity=".38"/>
+   <circle r="120.5" fill="none" stroke="url(#innerSeat)" stroke-width="2.1"/>
   </g>
-  <g transform="translate(906 789)">
-    <g class="cap right">
-      <use href="#keycup" />
-      <path d="M-7 0h2 M-2 -3q3 3 0 6 M2 -5q5 5 0 10 M6 -7q7 7 0 14" stroke="#82866e" fill="none" stroke-width="1.25" opacity=".8" />
-    </g>
+  <!-- Static micro-bevels share the same upper-left light as the white shell. -->
+  <linearGradient id="blueCapFace" x1="13%" y1="8%" x2="86%" y2="94%">
+   <stop offset="0" stop-color="#495bdf"/>
+   <stop offset=".24" stop-color="#3449de"/>
+   <stop offset=".52" stop-color="#2538da"/>
+   <stop offset=".86" stop-color="#1f32ca"/>
+   <stop offset="1" stop-color="#1c2bb8"/>
+  </linearGradient>
+  <linearGradient id="blueCapBevel" x1="8%" y1="3%" x2="90%" y2="100%">
+   <stop offset="0" stop-color="#9aabfa" stop-opacity=".85"/>
+   <stop offset=".27" stop-color="#6c80ed" stop-opacity=".55"/>
+   <stop offset=".58" stop-color="#2538da" stop-opacity=".2"/>
+   <stop offset="1" stop-color="#152387" stop-opacity=".68"/>
+  </linearGradient>
+  <linearGradient id="screenGroove" x1="7%" y1="0%" x2="90%" y2="95%">
+   <stop offset="0" stop-color="#162694"/>
+   <stop offset=".37" stop-color="#2639bd"/>
+   <stop offset=".72" stop-color="#3d52e9"/>
+   <stop offset="1" stop-color="#8195ef"/>
+  </linearGradient>
+  <radialGradient id="blueScreenFace" cx="30%" cy="24%" r="94%">
+   <stop offset="0" stop-color="#3c50e1"/>
+   <stop offset=".47" stop-color="#2b40dc"/>
+   <stop offset=".72" stop-color="#2538da"/>
+   <stop offset="1" stop-color="#1d30c6"/>
+  </radialGradient>
+  <linearGradient id="screenInnerBevel" x1="5%" y1="0%" x2="93%" y2="100%">
+   <stop offset="0" stop-color="#182a9b" stop-opacity=".58"/>
+   <stop offset=".5" stop-color="#2b40dc" stop-opacity=".12"/>
+   <stop offset="1" stop-color="#93a1f2" stop-opacity=".38"/>
+  </linearGradient>
+  <linearGradient id="limeGlyph" x1="10%" y1="4%" x2="92%" y2="99%">
+   <stop offset="0" stop-color="#f0ffac"/>
+   <stop offset=".34" stop-color="#eaff86"/>
+   <stop offset=".64" stop-color="#e2fd70"/>
+   <stop offset="1" stop-color="#c1df50"/>
+  </linearGradient>
+  <linearGradient id="limeGlyphEdge" x1="0%" y1="0%" x2="94%" y2="100%">
+   <stop offset="0" stop-color="#f8ffc8"/>
+   <stop offset=".36" stop-color="#eefea0" stop-opacity=".78"/>
+   <stop offset=".59" stop-color="#d8f56a" stop-opacity=".55"/>
+   <stop offset="1" stop-color="#9dbb3c"/>
+  </linearGradient>
+  <linearGradient id="screenTick" x1="7%" y1="0%" x2="92%" y2="100%">
+   <stop offset="0" stop-color="#efffa2" stop-opacity=".95"/>
+   <stop offset=".51" stop-color="#c7df79" stop-opacity=".66"/>
+   <stop offset="1" stop-color="#142795" stop-opacity=".9"/>
+  </linearGradient>
+  <linearGradient id="readoutInset" x1="0%" y1="0%" x2="98%" y2="100%">
+   <stop offset="0" stop-color="#263acb"/>
+   <stop offset=".48" stop-color="#293cda"/>
+   <stop offset="1" stop-color="#3046df"/>
+  </linearGradient>
+  <path id="playGlyphShape" d="M294 260v50l44-25z"/>
+  <g id="pauseGlyphShape"><rect x="294" y="261" width="12" height="48" rx="1.8"/><rect x="316" y="261" width="12" height="48" rx="1.8"/></g>
+  <g id="blueCap">
+   <circle r="44" fill="url(#blueCapFace)"/>
+   <circle r="43.25" fill="none" stroke="url(#blueCapBevel)" stroke-width="1.5"/>
+   <circle r="42.4" fill="url(#ceramicGrain)" opacity=".2"/>
   </g>
-  <g id="echoLamp" fill="none" stroke="#71896d" pointer-events="none" opacity="0">
-    <ellipse cx="906" cy="789" rx="29" ry="28" stroke-width="2" />
-    <ellipse id="echoWave" cx="906" cy="789" rx="30" ry="29" />
+ </defs>
+ <g clip-path="url(#shellClip)">
+  <path d="M0 500a500 500 0 0 1 1000 0z" fill="url(#ceramicFace)"/>
+  <path d="M0 500a500 500 0 0 1 1000 0z" fill="url(#ceramicLight)"/>
+  <path d="M0 500a500 500 0 0 1 1000 0z" fill="url(#ceramicGrain)" opacity=".46"/>
+  <path d="M0 500a500 500 0 0 1 1000 0" fill="none" stroke="url(#ceramicRim)" stroke-width="5.6"/>
+ </g>
+ <g id="controls">
+  <g id="leftCap">
+   <use href="#smallRelief" transform="translate(310 285)"/>
+   <use href="#blueCap" transform="translate(310 285)"/>
+   <g id="playIcon">
+    <use href="#playGlyphShape" transform="translate(1 1.65)" fill="#11237f" opacity=".58"/>
+    <use href="#playGlyphShape" fill="url(#limeGlyph)" stroke="url(#limeGlyphEdge)" stroke-width="1.2" stroke-linejoin="round"/>
+   </g>
+   <g id="pauseIcon" opacity="0">
+    <use href="#pauseGlyphShape" transform="translate(1 1.65)" fill="#11237f" opacity=".58"/>
+    <use href="#pauseGlyphShape" fill="url(#limeGlyph)" stroke="url(#limeGlyphEdge)" stroke-width="1.1"/>
+   </g>
   </g>
+  <g id="echoCap">
+   <use href="#smallRelief" transform="translate(418 285)"/>
+   <use href="#blueCap" transform="translate(418 285)"/>
+   <g font-family="Impact,Arial Black,Arial,Helvetica,sans-serif" font-weight="700" font-size="43" text-anchor="middle" letter-spacing="-2">
+    <text x="419" y="304.5" textLength="67" lengthAdjust="spacingAndGlyphs" fill="#12217d" opacity=".56">ЭХО</text>
+    <text x="418" y="303" textLength="67" lengthAdjust="spacingAndGlyphs" fill="url(#limeGlyph)" stroke="url(#limeGlyphEdge)" stroke-width=".58" paint-order="stroke fill" stroke-linejoin="round">ЭХО</text>
+   </g>
+  </g>
+  <g id="echoLamp" fill="none" stroke="#2538da" pointer-events="none" opacity="0">
+    <circle cx="418" cy="285" r="48" stroke-width="1.5"/>
+    <ellipse id="echoWave" cx="418" cy="285" rx="50" ry="50" stroke-width="2"/>
+  </g>
+ </g>
+ <g id="displayGroup">
+  <use href="#displayRelief" transform="translate(615 290)"/>
+  <circle cx="615" cy="290" r="120" fill="url(#screenGroove)"/>
+  <circle cx="615" cy="290" r="117.5" fill="url(#blueScreenFace)"/>
+  <circle cx="615" cy="290" r="116.7" fill="none" stroke="url(#screenInnerBevel)" stroke-width="1.3"/>
+  <circle cx="615" cy="290" r="116" fill="url(#ceramicGrain)" opacity=".14"/>
+  <g transform="translate(615 290) scale(.88)">
+   <circle r="126" fill="none" stroke="url(#screenTick)" stroke-opacity=".53" stroke-width="1.2"/>
+   <circle r="115" fill="none" stroke="url(#screenTick)" stroke-opacity=".56" stroke-width="1.15"/>
+   <g id="ticks" stroke="url(#screenTick)" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+   <circle id="glassPulse" r="115" fill="none" stroke="#e2fd70" stroke-width="8" opacity="0"/>
+   <g id="waveForms" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="waveAir" stroke="#9cffe2" stroke-width="1.65" stroke-opacity=".88"/>
+    <path id="waveLow" stroke="#acbfef" stroke-width="1.8" stroke-opacity=".9"/>
+    <path id="waveBell" stroke="#e2fd70" stroke-width="2.1"/>
+   </g>
+   <circle id="orbitLine" r="115" fill="none" stroke="#e2fd70" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="24 699"/>
+   <g id="notePoints"/>
+   <circle id="centerLight" r="0" fill="#e2fd70" style="display:none"/>
+  </g>
+  <g transform="translate(615 290)">
+    <rect x="-41" y="-14" width="82" height="28" rx="5" fill="url(#readoutInset)" stroke="url(#screenInnerBevel)" stroke-width=".9"/>
+    <text id="phaseCount" y="7" font-size="22" font-weight="600">1 из 4</text>
+    <g style="display:none"><text id="phaseName">НАЧАЛО</text><text id="phaseMode">РУЧНОЙ РЕЖИМ</text><g id="phaseSegments"/></g>
+  </g>
+ </g>
 </svg>
-<button id="play" aria-label="Запустить рейс" title="Старт / пауза" aria-pressed="false"></button>
-<button id="vary" aria-label="Эхо" aria-pressed="false" title="Включить эхо"></button>
-<span class="sr" id="status" role="status"></span></div></main>
+<button class="control" id="play" type="button" disabled aria-pressed="false" aria-label="Автоматическое исполнение" title="Авто / пауза (пробел)"></button>
+<button class="control" id="echo" type="button" disabled aria-label="Эхо" aria-pressed="false" title="Эхо (E)"></button>
+<button class="control" id="wheel" type="button" disabled aria-label="Игровое колесо. Нажмите точки, проведите по кругу или используйте A S D F G H J K" title="Играть"></button>
+<button class="control" id="phaseControl" type="button" disabled aria-label="Следующая фаза" title="Следующая фаза (N)"></button>
+<span class="sr" id="status" role="status" aria-live="polite"></span>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Как играть">
+<p>
+    <span class="help-line">если хотите поиграть</span>
+    <span class="help-line">сами, тыкайте на круглый</span>
+    <span class="help-line">экран. или можете</span>
+    <span class="help-line">включить авто&nbsp;<svg class="help-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="introIconLime" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#f2ffac"/><stop offset=".54" stop-color="#e2fd70"/><stop offset="1" stop-color="#bedf50"/></linearGradient><linearGradient id="introIconBlue" x1="0%" y1="0%" x2="95%" y2="100%"><stop offset="0" stop-color="#344bdf"/><stop offset="1" stop-color="#1b2dbb"/></linearGradient></defs><circle cx="12.25" cy="12.55" r="11.4" fill="#162686" opacity=".48"/><circle cx="12" cy="12" r="11.65" fill="url(#introIconLime)" stroke="#efffa2" stroke-width=".28"/><path d="M9 6v12l10-6z" fill="url(#introIconBlue)" stroke="#344bdd" stroke-width=".25" stroke-linejoin="round"/></svg></span>
+    <span class="help-line">и отдыхать</span>
+  </p>
+<button id="okay">хорошо</button>
+</div>
+</div>
+  </main>
 </body>
 </html>
